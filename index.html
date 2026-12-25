@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Je hebt een kerstkaart ontvangen!</title>
+<meta name="description" content="Iemand heeft speciaal voor jou een kaartje gemaakt. Er zit een cadeautje in!">
+<meta property="og:title" content="🎄 Je hebt een kerstkaart ontvangen!">
+<meta property="og:description" content="Iemand heeft speciaal voor jou een kaartje gemaakt. Er zit een cadeautje in!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://goldencandy.github.io/kerstkaart/">
+<meta property="og:image" content="https://goldencandy.github.io/kerstkaart/kaart.jpg">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #7d0a24; color: #fff6dc; font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive; }
+  main { position: fixed; inset: 0; z-index: 2; overflow: auto; display: flex; padding: 14px; background: #7d0a24; }
+  #sneeuw { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+  .goud, .groen { background-size: 128px 128px; animation: glitter .36s step-end infinite; }
+  .goud { background-color: #f2bb35; background-image: var(--goud); }
+  .groen { background-color: #17843b; background-image: var(--groen); }
+  @keyframes glitter { 0% { background-position: 0 0; } 33% { background-position: 47px 31px; } 66% { background-position: 19px 83px; } }
+  .rand { margin: auto; width: 100%; max-width: 480px; padding: 12px; border-radius: 22px; }
+  .kaart { background: #b3122f; border-radius: 12px; padding: 14px 16px 22px; text-align: center; overflow: hidden; }
+  .lampjes { display: flex; justify-content: space-between; margin: 0 -4px 6px; border-top: 3px solid #0e4d24; }
+  .lampjes i, .bal { border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--k); box-shadow: 0 0 10px 2px var(--k); animation: knipper 1s steps(2, jump-none) infinite; }
+  .lampjes i { width: 12px; height: 18px; }
+  .lampjes i:nth-child(2n), .bal:nth-child(2n) { animation-delay: -.5s; }
+  @keyframes knipper { from { opacity: 1; } to { opacity: .35; } }
+  h1 { margin: 0; font-family: "Brush Script MT", "Snell Roundhand", "Dancing Script", cursive; font-weight: 700; font-size: clamp(54px, 17vw, 88px); line-height: 1.12; padding: 0 .1em; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #5c0418); }
+  .boom { position: relative; width: 190px; height: 214px; margin: 2px auto 8px; }
+  .boom .groen { position: absolute; inset: 24px 0 24px; clip-path: polygon(50% 0, 76% 33%, 64% 33%, 89% 66%, 74% 66%, 100% 100%, 0 100%, 26% 66%, 11% 66%, 36% 33%, 24% 33%); }
+  .stam { position: absolute; left: 50%; bottom: 0; width: 28px; height: 26px; margin-left: -14px; background: #6a3a17; }
+  .ster { position: absolute; left: 50%; top: 0; width: 50px; height: 50px; margin-left: -25px; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+  .bal { position: absolute; width: 15px; height: 15px; border-radius: 50%; }
+  .gedicht { margin: 0 0 16px; font-size: 17px; line-height: 1.5; }
+  button { font: inherit; font-weight: 700; color: #5c0418; border: 0; cursor: pointer; }
+  #open { font-size: 20px; padding: 16px 22px; border-radius: 40px; animation: glitter .36s step-end infinite, wiebel 1.3s ease-in-out infinite; }
+  #open span { background: #fff3c9; border-radius: 24px; padding: 7px 14px; display: inline-block; }
+  #open:disabled { cursor: default; }
+  button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+  @keyframes wiebel { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-3deg) scale(1.04); } 80% { transform: rotate(3deg) scale(1.04); } 90% { transform: rotate(-2deg); } }
+  .geluid { margin: 12px 0 0; font-size: 15px; }
+  #na { position: fixed; inset: 0; display: flex; flex-direction: column; background: #b3122f; }
+  #speler { flex: 1; min-height: 0; background: #000; }
+  #speler iframe { display: block; width: 100%; height: 100%; border: 0; }
+  #groet { padding: 16px 20px 22px; text-align: center; font-size: 18px; line-height: 1.4; }
+  #groet p { margin: 0 0 12px; }
+  #door { font-size: 17px; padding: 12px 22px; border-radius: 30px; background: #ffd766; }
+  body.open main { display: none; }
+  @media (max-height: 780px) { .boom { zoom: .72; } h1 { font-size: 52px; } }
+  @media (prefers-reduced-motion: reduce) { .goud, .groen, #open, .lampjes i, .bal { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="sneeuw" aria-hidden="true"></canvas>
+<main><div class="rand goud"><div class="kaart">
+  <div class="lampjes" aria-hidden="true"><i style="--k:#ffe14d"></i><i style="--k:#4de1ff"></i><i style="--k:#ff7ad1"></i><i style="--k:#7dff6b"></i><i style="--k:#ffe14d"></i><i style="--k:#4de1ff"></i><i style="--k:#ff7ad1"></i><i style="--k:#7dff6b"></i><i style="--k:#ffe14d"></i></div>
+  <h1 class="goud">Fijne Kerst!</h1>
+  <div class="boom" aria-hidden="true">
+    <div class="stam"></div><div class="groen"></div><div class="ster goud"></div>
+    <b class="bal" style="--k:#ff4d6d;left:88px;top:66px"></b><b class="bal" style="--k:#ffe14d;left:66px;top:98px"></b><b class="bal" style="--k:#4de1ff;left:108px;top:108px"></b><b class="bal" style="--k:#ff7ad1;left:48px;top:150px"></b><b class="bal" style="--k:#ffe14d;left:92px;top:142px"></b><b class="bal" style="--k:#ff4d6d;left:130px;top:160px"></b>
+  </div>
+  <p class="gedicht">Een kerst vol liefde, licht en geluk,<br>want onze vriendschap kan niet stuk!<br>Speciaal voor jou, het is echt waar,<br>het mooiste cadeautje van het jaar!</p>
+  <button id="open" class="goud" disabled><span>Even inpakken…</span></button>
+  <p class="geluid">(Zet je geluid aan!)</p>
+</div></div></main>
+<div id="na">
+  <div id="speler"><div id="video"></div></div>
+  <div id="groet"><p>Fijne kerst en een gelukkig nieuwjaar!</p><button id="door">Stuur door naar je volgende slachtoffer</button></div>
+</div>
+<script>
+  const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tegel(kleuren) {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const x = c.getContext('2d');
+    for (let i = 0; i < 2600; i++) {
+      x.fillStyle = kleuren[Math.random() * kleuren.length | 0];
+      const g = Math.random() < .06 ? 4 : 2;
+      x.fillRect(Math.random() * 128 | 0, Math.random() * 128 | 0, g, g);
+    }
+    return `url(${c.toDataURL()})`;
+  }
+  const st = document.documentElement.style;
+  st.setProperty('--goud', tegel(['#fff7cf', '#ffd955', '#e59f1c', '#b87410', '#ffe9a0', '#ffffff']));
+  st.setProperty('--groen', tegel(['#0c5c27', '#1f9d48', '#48d672', '#0a4a1f', '#c9ffd6', '#17843b']));
+
+  const doek = document.getElementById('sneeuw'), p = doek.getContext('2d');
+  let vlok = [];
+  function maat() { doek.width = innerWidth; doek.height = innerHeight; }
+  addEventListener('resize', maat); maat();
+  function nieuw(x, y, vonk) {
+    return { x, y, r: vonk ? 2 + Math.random() * 3 : 1.5 + Math.random() * 3, vx: vonk ? (Math.random() - .5) * 3 : (Math.random() - .5) * .5, vy: vonk ? (Math.random() - .6) * 3 : .6 + Math.random() * 1.3, t: vonk ? 45 : Infinity, k: vonk ? ['#ffe14d', '#ff7ad1', '#4de1ff', '#fff'][Math.random() * 4 | 0] : '#fff' };
+  }
+  if (!rustig) {
+    for (let i = 0; i < 60; i++) vlok.push(nieuw(Math.random() * innerWidth, Math.random() * innerHeight));
+    addEventListener('pointermove', e => { if (vlok.length < 220) vlok.push(nieuw(e.clientX, e.clientY, 1), nieuw(e.clientX, e.clientY, 1)); });
+    (function teken() {
+      if (document.body.classList.contains('open')) { doek.remove(); return; }
+      p.clearRect(0, 0, doek.width, doek.height);
+      vlok = vlok.filter(v => --v.t > 0);
+      for (const v of vlok) {
+        v.x += v.vx; v.y += v.vy;
+        if (v.t === Infinity && v.y > doek.height + 5) { v.y = -5; v.x = Math.random() * doek.width; }
+        p.globalAlpha = .5 + Math.random() * .5; p.fillStyle = v.k;
+        p.beginPath(); p.arc(v.x, v.y, v.r, 0, 7); p.fill();
+      }
+      requestAnimationFrame(teken);
+    })();
+  }
+
+  const knop = document.getElementById('open');
+  const id = [...'QcXgW9w4wQd'].reverse().join('');
+  let speler;
+  function klaar() { knop.disabled = false; knop.firstChild.textContent = '🎁 Open je cadeautje'; }
+  window.onYouTubeIframeAPIReady = () => {
+    speler = new YT.Player('video', {
+      videoId: id,
+      playerVars: { playsinline: 1, rel: 0 },
+      events: { onReady: () => { speler.getIframe().title = 'Cadeautje'; klaar(); } }
+    });
+  };
+  knop.addEventListener('click', () => {
+    document.body.classList.add('open');
+    if (speler && speler.playVideo) { speler.unMute(); speler.setVolume(100); speler.playVideo(); }
+    else location.href = 'https://youtu.be/' + id;
+  });
+  setTimeout(klaar, 6000);
+
+  const door = document.getElementById('door');
+  door.addEventListener('click', async () => {
+    const url = 'https://goldencandy.github.io/kerstkaart/';
+    try {
+      if (navigator.share) await navigator.share({ title: 'Een kerstkaart voor jou', text: '🎄 Ik heb een kerstkaartje voor je gemaakt!', url });
+      else { await navigator.clipboard.writeText(url); door.textContent = 'Link gekopieerd!'; }
+    } catch (e) { if (e.name !== 'AbortError') door.textContent = url; }
+  });
+
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(s);
+</script>
+</body>
+</html>
