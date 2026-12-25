@@ -21,22 +21,26 @@
   .groen { background-color: #17843b; background-image: var(--groen); }
   @keyframes glitter { 0% { background-position: 0 0; } 33% { background-position: 47px 31px; } 66% { background-position: 19px 83px; } }
   .rand { margin: auto; width: 100%; max-width: 480px; padding: 12px; border-radius: 22px; }
-  .kaart { background: #b3122f; border-radius: 12px; padding: 14px 16px 22px; text-align: center; overflow: hidden; }
+  .kaart { background: #b3122f; border-radius: 12px; padding: 14px 16px 22px; text-align: center; overflow: clip; }
   .lampjes { display: flex; justify-content: space-between; margin: 0 -4px 6px; border-top: 3px solid #0e4d24; }
   .lampjes i { border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--k); box-shadow: 0 0 10px 2px var(--k); animation: knipper 1s steps(2, jump-none) infinite; }
   .lampjes i { width: 12px; height: 18px; }
   .lampjes i:nth-child(2n) { animation-delay: -.5s; }
   @keyframes knipper { from { opacity: 1; } to { opacity: .35; } }
   h1 { margin: 0; font-family: "Brush Script MT", "Snell Roundhand", "Dancing Script", cursive; font-weight: 700; font-size: clamp(42px, 13vw, 66px); line-height: 1.12; padding: 0 .1em; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #5c0418); }
-  .boom { position: relative; height: 452px; margin: -6px -8px 6px; }
-  .boom .groen { position: absolute; inset: 0 0 20px; clip-path: polygon(50% 0, 80% 32%, 66% 32%, 93% 65%, 76% 65%, 100% 100%, 0 100%, 24% 65%, 7% 65%, 34% 32%, 20% 32%); }
-  .stam { position: absolute; left: 50%; bottom: 0; width: 44px; height: 24px; margin-left: -22px; background: #6a3a17; }
-  .s { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; left: var(--x); top: var(--y); rotate: var(--r); overflow: visible; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 3px #0007); transition: scale .2s; animation: dans 1.6s ease-in-out infinite alternate; }
-  .s:nth-of-type(2n) { animation-delay: -.8s; }
-  .s:hover, .s:active { scale: 1.45; z-index: 3; }
-  @keyframes dans { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
-  .e { position: absolute; left: var(--x); top: var(--y); rotate: var(--r); font-size: 34px; line-height: 1; margin: -17px 0 0 -17px; }
-  .gedicht { margin: 0 0 12px; font-size: 17px; line-height: 1.4; }
+  .collage { position: relative; aspect-ratio: 343 / 630; margin: 4px -16px 0; }
+  .f { position: absolute; left: var(--x); top: var(--y); width: var(--w); padding: 5px; rotate: var(--r); box-shadow: 0 3px 8px #0008; cursor: zoom-in; border-radius: 0; }
+  .f img { display: block; width: 100%; height: auto; }
+  .rond, .rond img { border-radius: 50%; }
+  .ovaal { border-radius: 50%; } .ovaal img { border-radius: 50%; }
+  .hart { padding: 0; background: none; box-shadow: none; filter: drop-shadow(0 0 3px #ffd955) drop-shadow(0 3px 4px #0008); }
+  .hart img { clip-path: url(#hart); }
+  .los { padding: 0; background: none; box-shadow: none; filter: drop-shadow(0 3px 5px #000a); }
+  .gedicht { margin: 8px 0 10px; font-size: 18px; line-height: 1.4; font-weight: 700; }
+  .onder { position: sticky; bottom: -2px; z-index: 5; }
+  #groot { position: fixed; inset: 0; margin: auto; border: 0; padding: 10px; max-width: 94vw; max-height: 92vh; }
+  #groot::backdrop { background: #000b; }
+  #groot img { display: block; width: min(90vw, 620px); max-height: 86vh; object-fit: contain; }
   button { font: inherit; font-weight: 700; color: #5c0418; border: 0; cursor: pointer; }
   #open { font-size: 20px; padding: 16px 22px; border-radius: 40px; animation: glitter .36s step-end infinite, wiebel 1.3s ease-in-out infinite; }
   #open span { background: #fff3c9; border-radius: 24px; padding: 7px 14px; display: inline-block; }
@@ -51,7 +55,7 @@
   #groet p { margin: 0 0 12px; }
   #door { font-size: 17px; padding: 12px 22px; border-radius: 30px; background: #ffd766; }
   body.open main { display: none; }
-    @media (prefers-reduced-motion: reduce) { .goud, .groen, #open, .lampjes i, .s { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .goud, .groen, #open, .lampjes i { animation: none; } }
 </style>
 </head>
 <body>
@@ -59,23 +63,27 @@
 <main><div class="rand goud"><div class="kaart">
   <div class="lampjes" aria-hidden="true"><i style="--k:#ffe14d"></i><i style="--k:#4de1ff"></i><i style="--k:#ff7ad1"></i><i style="--k:#7dff6b"></i><i style="--k:#ffe14d"></i><i style="--k:#4de1ff"></i><i style="--k:#ff7ad1"></i><i style="--k:#7dff6b"></i><i style="--k:#ffe14d"></i></div>
   <h1 class="goud">Fijne Kerst!</h1>
-  <div class="boom" aria-hidden="true"><div class="stam"></div><div class="groen"></div><span class="e" style="--x:6%;--y:28px;--r:-15deg">🌹</span><span class="e" style="--x:94%;--y:24px;--r:15deg">🌹</span><span class="e" style="--x:50%;--y:18px;--r:0deg">👼</span><span class="e" style="--x:34%;--y:236px;--r:-10deg">😘</span><span class="e" style="--x:68%;--y:238px;--r:12deg">🕯️</span><span class="e" style="--x:34%;--y:346px;--r:10deg">🧸</span><span class="e" style="--x:68%;--y:346px;--r:-8deg">💖</span><span class="e" style="--x:4%;--y:128px;--r:8deg">🔔</span><span class="e" style="--x:97%;--y:126px;--r:-12deg">🎅</span>
-    <svg class="s" style="--x:33%;--y:82px;--r:-12deg" viewBox="0 0 120 120"><g stroke="#ffcf33" stroke-width="6" stroke-linecap="round"><path d="M10 30L22 38M4 62H18M10 96L22 88M110 30L98 38M116 62H102M110 96L98 88"/></g><path d="M36 26H84L90 62L84 98Q60 118 36 98L30 62Z" fill="#8d9499"/><path d="M32 44H88V56H32Z" fill="#666e74"/><path d="M53 48H67L74 80H46Z" fill="#b3babe"/><path d="M38 58H48M72 58H82" stroke="#2c3236" stroke-width="6"/><path d="M44 91H76" stroke="#4a5156" stroke-width="6"/><path d="M36 98L50 104M84 98L70 104" stroke="#666e74" stroke-width="4"/><g transform="translate(60 27) rotate(0) scale(1.05)"><path d="M-22 0Q-12-32 14-30Q30-26 32-8Q22-16 14-12L22 0Z" fill="#e0142f"/><rect x="-26" y="-4" width="52" height="11" rx="5.5" fill="#fff" stroke="#d5d5dd"/><circle cx="33" cy="-5" r="7" fill="#fff" stroke="#d5d5dd"/></g></svg>
-    <svg class="s" style="--x:68%;--y:78px;--r:10deg" viewBox="0 0 120 120"><circle cx="84" cy="34" r="27" fill="#d9dee3"/><path d="M84 20L97 29L92 44H76L71 29Z" fill="#7c8791"/><path d="M84 7V20M110 27L97 29M100 56L92 44M68 56L76 44M58 27L71 29" stroke="#7c8791" stroke-width="4"/><path d="M2 86L26 78V98Z" fill="#ff8a1f"/><path d="M10 87L26 82V94Z" fill="#ffe14d"/><path d="M24 98L26 76L46 72L58 58H80L92 76L112 84V98Z" fill="#1c6fe0"/><path d="M52 73L62 63H76L84 74Z" fill="#bfe8ff"/><path d="M18 62H42V68H18Z" fill="#0d3f8a"/><path d="M28 66V78" stroke="#0d3f8a" stroke-width="5"/><g fill="#1d2126"><circle cx="42" cy="98" r="13"/><circle cx="94" cy="98" r="13"/></g><g fill="#d9dee3"><circle cx="42" cy="98" r="5"/><circle cx="94" cy="98" r="5"/></g></svg>
-    <svg class="s" style="--x:17%;--y:186px;--r:-14deg" viewBox="0 0 120 120"><path d="M20 44H100L92 108H28Z" fill="#ffd84a"/><path d="M26 44Q34 16 60 28Q66 6 82 24Q98 26 94 44Z" fill="#fff0a6"/><rect x="14" y="40" width="92" height="12" rx="5" fill="#f0a818"/><rect x="25" y="60" width="70" height="36" rx="4" fill="#1b4fb5"/><text x="60" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Arial">BOY</text><text x="60" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#ffd84a" font-family="Arial">BUTTER™</text></svg>
-    <svg class="s" style="--x:50%;--y:176px;--r:4deg" viewBox="0 0 120 120"><g fill="none" stroke="#d98f5c" stroke-linecap="round" stroke-linejoin="round" stroke-width="17"><path d="M36 58L14 56L22 28"/><path d="M84 58L106 56L98 28"/></g><circle cx="20" cy="50" r="12" fill="#e6a06d"/><circle cx="100" cy="50" r="12" fill="#e6a06d"/><path d="M28 54Q60 38 92 54L78 104H42Z" fill="#e6a06d"/><path d="M34 60Q46 76 60 66Q74 76 86 60M60 52V94M46 80H74M47 90H73" fill="none" stroke="#a8622f" stroke-width="3"/><circle cx="60" cy="33" r="15" fill="#e6a06d"/><path d="M45 34Q60 64 75 34Q60 44 45 34Z" fill="#fff"/><circle cx="54" cy="30" r="2.4"/><circle cx="66" cy="30" r="2.4"/><rect x="32" y="88" width="56" height="30" rx="3" fill="#17843b"/><path d="M60 88V118M32 102H88" stroke="#e0142f" stroke-width="7"/><path d="M60 88Q40 70 46 88ZM60 88Q80 70 74 88Z" fill="#e0142f"/><g transform="translate(60 21) rotate(0) scale(0.7)"><path d="M-22 0Q-12-32 14-30Q30-26 32-8Q22-16 14-12L22 0Z" fill="#e0142f"/><rect x="-26" y="-4" width="52" height="11" rx="5.5" fill="#fff" stroke="#d5d5dd"/><circle cx="33" cy="-5" r="7" fill="#fff" stroke="#d5d5dd"/></g></svg>
-    <svg class="s" style="--x:84%;--y:190px;--r:13deg" viewBox="0 0 120 120"><path d="M22 22L44 36H76L98 22L96 66L60 104L24 66Z" fill="#7d8894"/><path d="M28 30L42 40L31 48ZM92 30L78 40L89 48Z" fill="#3e4650"/><path d="M38 66L60 56L82 66L60 104Z" fill="#e8edf1"/><path d="M36 50L52 58L38 60ZM84 50L68 58L82 60Z" fill="#ffd21f"/><path d="M52 78H68L60 88Z" fill="#1d2126"/><path d="M48 94L60 90L72 94" fill="none" stroke="#1d2126" stroke-width="3"/><path d="M22 110H98" stroke="#9aa3ab" stroke-width="6"/><g fill="#1d2126"><rect x="8" y="96" width="9" height="28" rx="3"/><rect x="19" y="100" width="7" height="20" rx="3"/><rect x="103" y="96" width="9" height="28" rx="3"/><rect x="94" y="100" width="7" height="20" rx="3"/></g><g transform="translate(60 33) rotate(0) scale(1)"><path d="M-22 0Q-12-32 14-30Q30-26 32-8Q22-16 14-12L22 0Z" fill="#e0142f"/><rect x="-26" y="-4" width="52" height="11" rx="5.5" fill="#fff" stroke="#d5d5dd"/><circle cx="33" cy="-5" r="7" fill="#fff" stroke="#d5d5dd"/></g></svg>
-    <svg class="s" style="--x:18%;--y:292px;--r:9deg" viewBox="0 0 120 120"><ellipse cx="60" cy="74" rx="56" ry="36" fill="#f2f2ee"/><ellipse cx="60" cy="72" rx="42" ry="25" fill="#d9dad2"/><path d="M26 80Q34 58 52 66Q70 60 66 80Q54 94 38 90Q24 92 26 80Z" fill="#b9b86c"/><path d="M34 60L92 82" stroke="#8a4a22" stroke-width="17" stroke-linecap="round"/><path d="M36 58L44 66L50 60L58 72L64 66L72 78L78 72L88 82" fill="none" stroke="#d8101f" stroke-width="5" stroke-linejoin="round"/><circle cx="80" cy="60" r="9" fill="#fffbe0"/><circle cx="82" cy="58" r="5" fill="#f5b51b"/><path d="M42 40Q36 30 42 20M60 38Q54 28 60 16M78 40Q72 30 78 20" fill="none" stroke="#7da03c" stroke-width="5" stroke-linecap="round"/><g fill="#222"><circle cx="100" cy="36" r="3.5"/><circle cx="20" cy="42" r="3.5"/></g></svg>
-    <svg class="s" style="--x:51%;--y:284px;--r:-7deg" viewBox="0 0 120 120"><circle cx="60" cy="92" r="27" fill="#fff" stroke="#c9d8ea" stroke-width="2"/><path d="M26 44Q4 60 14 96Q24 84 34 62ZM94 44Q116 60 106 96Q96 84 86 62Z" fill="#ff8ed0"/><circle cx="60" cy="52" r="33" fill="#fff" stroke="#c9d8ea" stroke-width="2"/><path d="M28 46Q34 18 60 20Q86 18 92 46Q80 34 72 42Q64 32 54 42Q42 32 28 46Z" fill="#ff8ed0"/><g fill="#6b3fd6"><ellipse cx="46" cy="57" rx="9" ry="12"/><ellipse cx="74" cy="57" rx="9" ry="12"/></g><g fill="#fff"><circle cx="49" cy="52" r="4"/><circle cx="77" cy="52" r="4"/><circle cx="43" cy="62" r="2"/><circle cx="71" cy="62" r="2"/></g><path d="M58 66L62 66L60 74Z" fill="#ff8a1f"/><path d="M52 77Q60 83 68 77" fill="none" stroke="#333" stroke-width="2.5"/><g fill="#ffb3c7"><ellipse cx="36" cy="72" rx="6" ry="3.5"/><ellipse cx="84" cy="72" rx="6" ry="3.5"/></g><path d="M60 94L46 86V102ZM60 94L74 86V102Z" fill="#e0142f"/><g transform="translate(60 24) rotate(0) scale(0.95)"><path d="M-22 0Q-12-32 14-30Q30-26 32-8Q22-16 14-12L22 0Z" fill="#e0142f"/><rect x="-26" y="-4" width="52" height="11" rx="5.5" fill="#fff" stroke="#d5d5dd"/><circle cx="33" cy="-5" r="7" fill="#fff" stroke="#d5d5dd"/></g></svg>
-    <svg class="s" style="--x:84%;--y:296px;--r:-10deg" viewBox="0 0 120 120"><g transform="translate(68 0) scale(1 1)"><path d="M0 22H26V78Q28 88 40 92Q48 104 34 108H12Q0 106 0 92Z" fill="#ff8ed0"/><path d="M0 34H26M0 50H26M0 66H26" stroke="#fff" stroke-width="8"/><path d="M34 108Q48 104 40 92L30 98Z" fill="#fff"/><rect x="-3" y="14" width="32" height="11" rx="5" fill="#fff" stroke="#f3a9d6"/></g><g transform="translate(52 0) scale(-1 1)"><path d="M0 22H26V78Q28 88 40 92Q48 104 34 108H12Q0 106 0 92Z" fill="#ff8ed0"/><path d="M0 34H26M0 50H26M0 66H26" stroke="#fff" stroke-width="8"/><path d="M34 108Q48 104 40 92L30 98Z" fill="#fff"/><rect x="-3" y="14" width="32" height="11" rx="5" fill="#fff" stroke="#f3a9d6"/></g><path d="M60 18L36 4V32ZM60 18L84 4V32Z" fill="#e0142f"/><circle cx="60" cy="18" r="7" fill="#a50d20"/></svg>
-    <svg class="s" style="--x:17%;--y:396px;--r:-9deg" viewBox="0 0 120 120"><circle cx="86" cy="30" r="18" fill="#ffb347"/><path d="M26 6L46 44H37L52 78H0L15 44H6Z" fill="#0f4a2a"/><path d="M98 26L114 60H107L120 90H76L89 60H82Z" fill="#17643a"/><rect x="28" y="80" width="64" height="32" rx="4" fill="#7a4a22"/><ellipse cx="60" cy="80" rx="32" ry="10" fill="#d9a566"/><ellipse cx="60" cy="80" rx="18" ry="5" fill="none" stroke="#a87236" stroke-width="2.5"/><path d="M58 80L88 34" stroke="#5c3414" stroke-width="7" stroke-linecap="round"/><path d="M50 60L74 76Q62 92 46 88Q42 74 50 60Z" fill="#b8c2ca"/><path d="M50 60Q42 74 46 88" fill="none" stroke="#e0142f" stroke-width="5"/></svg>
-    <svg class="s" style="--x:50%;--y:392px;--r:6deg" viewBox="0 0 120 120"><path d="M40 24L12 40L20 64L32 58V112H88V58L100 64L108 40L80 24Q60 38 40 24Z" fill="#fff" stroke="#c7c7cf" stroke-width="2"/><path d="M45 28Q60 37 75 28V112H45Z" fill="#d2122e"/><path d="M40 24Q60 42 80 24" fill="none" stroke="#d2122e" stroke-width="5"/><text x="60" y="84" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Arial">14</text><circle cx="98" cy="98" r="17" fill="#fff" stroke="#222" stroke-width="2"/><path d="M98 89L106 95L103 104H93L90 95Z" fill="#222"/><g transform="translate(60 22) rotate(0) scale(0.8)"><path d="M-22 0Q-12-32 14-30Q30-26 32-8Q22-16 14-12L22 0Z" fill="#e0142f"/><rect x="-26" y="-4" width="52" height="11" rx="5.5" fill="#fff" stroke="#d5d5dd"/><circle cx="33" cy="-5" r="7" fill="#fff" stroke="#d5d5dd"/></g></svg>
-    <svg class="s" style="--x:84%;--y:400px;--r:10deg" viewBox="0 0 120 120"><path d="M40 36Q32 26 42 18Q50 10 42 2M62 36Q54 26 64 18Q72 10 64 2" fill="none" stroke="#f3a9d6" stroke-width="6" stroke-linecap="round"/><ellipse cx="54" cy="108" rx="48" ry="9" fill="#ffd0e6"/><path d="M88 54Q114 52 108 72Q102 88 80 84" fill="none" stroke="#ff8ed0" stroke-width="9"/><path d="M14 46H92Q92 106 54 106Q14 106 14 46Z" fill="#ff8ed0"/><ellipse cx="53" cy="46" rx="39" ry="10" fill="#fff"/><ellipse cx="53" cy="47" rx="33" ry="7" fill="#4a2410"/><path d="M30 76Q40 64 52 72Q64 64 74 76Q64 96 52 94Q40 96 30 76Z" fill="#d8101f"/><path d="M32 77Q52 84 72 77" fill="none" stroke="#7d0a1a" stroke-width="3"/></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="hart" clipPathUnits="objectBoundingBox"><path d="M.5 1C.2 .8 0 .58 0 .32C0 .12 .13 0 .28 0C.38 0 .46 .06 .5 .16C.54 .06 .62 0 .72 0C.87 0 1 .12 1 .32C1 .58 .8 .8 .5 1Z"/></clipPath></svg>
+  <div class="collage">
+    <button class="f goud" style="--x:-1.2%;--y:50.2%;--w:60.1%;--r:-3deg"><img src="img/mannen.webp" alt="Groep stoere mannen"></button>
+    <button class="f goud" style="--x:-2.3%;--y:21.9%;--w:42.6%;--r:-6deg"><img src="img/banaan.webp" alt="Banaan met ham en kaassaus"></button>
+    <button class="f groen" style="--x:31.5%;--y:0.3%;--w:39.1%;--r:4deg"><img src="img/rokt.webp" alt="rokt leeg"></button>
+    <button class="f goud ovaal" style="--x:35.6%;--y:14.6%;--w:30.3%;--r:3deg"><img src="img/kop.webp" alt="Sons of the Forest"></button>
+    <button class="f goud" style="--x:-1.7%;--y:-0.3%;--w:36.2%;--r:-6deg"><img src="img/sabrina.webp" alt="Sabrina Carpenter"></button>
+    <button class="f groen" style="--x:68.8%;--y:28.3%;--w:32.7%;--r:6deg"><img src="img/shirt.webp" alt="Man met zonnebril"></button>
+    <button class="f los" style="--x:70.0%;--y:-0.6%;--w:28.6%;--r:4deg"><img src="img/ajax.webp" alt="Ajax"></button>
+    <button class="f hart" style="--x:26.8%;--y:36.2%;--w:44.3%;--r:-3deg"><img src="img/kus.webp" alt="Kus"></button>
+    <button class="f goud rond" style="--x:-2.3%;--y:37.5%;--w:31.5%;--r:8deg"><img src="img/wrap.webp" alt="Wrap"></button>
+    <button class="f goud" style="--x:60.6%;--y:50.5%;--w:36.2%;--r:5deg"><img src="img/prullenbak.webp" alt="Prullenbak"></button>
+    <button class="f groen" style="--x:0.6%;--y:67.9%;--w:27.4%;--r:-7deg"><img src="img/wafel.webp" alt="Kaas-stroopwafel"></button>
+    <button class="f los" style="--x:27.4%;--y:66.7%;--w:35.6%;--r:5deg"><img src="img/boter.webp" alt="Boy Butter"></button>
+    <button class="f goud" style="--x:1.2%;--y:84.1%;--w:98.0%;--r:-2deg"><img src="img/review.webp" alt="Steam-review"></button>
   </div>
-  <p class="gedicht">Hele fijne dagen en een dikke knuffel!! 😘🌹🎅🌹😘</p>
-  <button id="open" class="goud" disabled><span>Even inpakken…</span></button>
+  <p class="gedicht">Hele fijne dagen en een dikke knuffel!!</p>
+  <div class="onder"><button id="open" class="goud" disabled><span>Even inpakken…</span></button></div>
   <p class="geluid">(Zet je geluid aan!)</p>
 </div></div></main>
+<dialog id="groot" class="goud"><img alt=""></dialog>
 <div id="na">
   <div id="speler"><div id="video"></div></div>
   <div id="groet"><p>Fijne kerst en een gelukkig nieuwjaar!</p><button id="door">Stuur door naar je volgende slachtoffer</button></div>
@@ -120,10 +128,17 @@
     })();
   }
 
+  const groot = document.getElementById('groot');
+  document.querySelectorAll('.f').forEach(f => f.addEventListener('click', () => {
+    const v = f.querySelector('img'), g = groot.querySelector('img');
+    g.src = v.src; g.alt = v.alt; groot.showModal();
+  }));
+  groot.addEventListener('click', () => groot.close());
+
   const knop = document.getElementById('open');
   const id = [...'QcXgW9w4wQd'].reverse().join('');
   let speler;
-  function klaar() { knop.disabled = false; knop.firstChild.textContent = '🎁 Open je cadeautje'; }
+  function klaar() { knop.disabled = false; knop.firstChild.textContent = 'Open je cadeautje!!'; }
   window.onYouTubeIframeAPIReady = () => {
     speler = new YT.Player('video', {
       videoId: id,
