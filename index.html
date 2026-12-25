@@ -52,8 +52,7 @@
   #speler { flex: 1; min-height: 0; background: #000; }
   #speler iframe { display: block; width: 100%; height: 100%; border: 0; }
   #groet { padding: 16px 20px 22px; text-align: center; font-size: 18px; line-height: 1.4; }
-  #groet p { margin: 0 0 12px; }
-  #door { font-size: 17px; padding: 12px 22px; border-radius: 30px; background: #ffd766; }
+  #groet p { margin: 0; }
   body.open main { display: none; }
     @media (prefers-reduced-motion: reduce) { .goud, .groen, #open, .lampjes i { animation: none; } }
 </style>
@@ -86,7 +85,7 @@
 <dialog id="groot" class="goud"><img alt=""></dialog>
 <div id="na">
   <div id="speler"><div id="video"></div></div>
-  <div id="groet"><p>Fijne kerst en een gelukkig nieuwjaar!</p><button id="door">Stuur door naar je volgende slachtoffer</button></div>
+  <div id="groet"><p>Fijne kerst en een gelukkig nieuwjaar!</p></div>
 </div>
 <script>
   const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -152,15 +151,6 @@
     else location.href = 'https://youtu.be/' + id;
   });
   setTimeout(klaar, 6000);
-
-  const door = document.getElementById('door');
-  door.addEventListener('click', async () => {
-    const url = 'https://goldencandy.github.io/kerstkaart/';
-    try {
-      if (navigator.share) await navigator.share({ title: 'Een kerstkaart voor jou', text: '🎄 Ik heb een kerstkaartje voor je gemaakt!', url });
-      else { await navigator.clipboard.writeText(url); door.textContent = 'Link gekopieerd!'; }
-    } catch (e) { if (e.name !== 'AbortError') door.textContent = url; }
-  });
 
   const s = document.createElement('script');
   s.src = 'https://www.youtube.com/iframe_api';
