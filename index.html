@@ -23,16 +23,18 @@
   .rand { margin: auto; width: 100%; max-width: 480px; padding: 12px; border-radius: 22px; }
   .kaart { background: #b3122f; border-radius: 12px; padding: 14px 16px 22px; text-align: center; overflow: hidden; }
   .lampjes { display: flex; justify-content: space-between; margin: 0 -4px 6px; border-top: 3px solid #0e4d24; }
-  .lampjes i, .bal { border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--k); box-shadow: 0 0 10px 2px var(--k); animation: knipper 1s steps(2, jump-none) infinite; }
+  .lampjes i { border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--k); box-shadow: 0 0 10px 2px var(--k); animation: knipper 1s steps(2, jump-none) infinite; }
   .lampjes i { width: 12px; height: 18px; }
-  .lampjes i:nth-child(2n), .bal:nth-child(2n) { animation-delay: -.5s; }
+  .lampjes i:nth-child(2n) { animation-delay: -.5s; }
   @keyframes knipper { from { opacity: 1; } to { opacity: .35; } }
   h1 { margin: 0; font-family: "Brush Script MT", "Snell Roundhand", "Dancing Script", cursive; font-weight: 700; font-size: clamp(54px, 17vw, 88px); line-height: 1.12; padding: 0 .1em; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #5c0418); }
-  .boom { position: relative; width: 190px; height: 214px; margin: 2px auto 8px; }
+  .boom { position: relative; width: 216px; height: 214px; margin: 2px auto 8px; }
   .boom .groen { position: absolute; inset: 24px 0 24px; clip-path: polygon(50% 0, 76% 33%, 64% 33%, 89% 66%, 74% 66%, 100% 100%, 0 100%, 26% 66%, 11% 66%, 36% 33%, 24% 33%); }
   .stam { position: absolute; left: 50%; bottom: 0; width: 28px; height: 26px; margin-left: -14px; background: #6a3a17; }
   .ster { position: absolute; left: 50%; top: 0; width: 50px; height: 50px; margin-left: -25px; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-  .bal { position: absolute; width: 15px; height: 15px; border-radius: 50%; }
+  .bal { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border-radius: 50%; background: #fff3c9; border: 2px solid #f2bb35; font-size: 16px; line-height: 22px; transition: transform .15s; }
+  .bal.aan { transform: scale(1.5); z-index: 1; filter: drop-shadow(0 0 6px #fff3c9); }
+  #mop { margin: 0 0 14px; min-height: 4.5em; display: flex; align-items: center; justify-content: center; font-size: 17px; line-height: 1.4; font-weight: 700; color: #ffe08a; text-wrap: balance; }
   .gedicht { margin: 0 0 16px; font-size: 17px; line-height: 1.5; }
   button { font: inherit; font-weight: 700; color: #5c0418; border: 0; cursor: pointer; }
   #open { font-size: 20px; padding: 16px 22px; border-radius: 40px; animation: glitter .36s step-end infinite, wiebel 1.3s ease-in-out infinite; }
@@ -49,7 +51,7 @@
   #door { font-size: 17px; padding: 12px 22px; border-radius: 30px; background: #ffd766; }
   body.open main { display: none; }
   @media (max-height: 780px) { .boom { zoom: .72; } h1 { font-size: 52px; } }
-  @media (prefers-reduced-motion: reduce) { .goud, .groen, #open, .lampjes i, .bal { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .goud, .groen, #open, .lampjes i { animation: none; } }
 </style>
 </head>
 <body>
@@ -57,11 +59,9 @@
 <main><div class="rand goud"><div class="kaart">
   <div class="lampjes" aria-hidden="true"><i style="--k:#ffe14d"></i><i style="--k:#4de1ff"></i><i style="--k:#ff7ad1"></i><i style="--k:#7dff6b"></i><i style="--k:#ffe14d"></i><i style="--k:#4de1ff"></i><i style="--k:#ff7ad1"></i><i style="--k:#7dff6b"></i><i style="--k:#ffe14d"></i></div>
   <h1 class="goud">Fijne Kerst!</h1>
-  <div class="boom" aria-hidden="true">
-    <div class="stam"></div><div class="groen"></div><div class="ster goud"></div>
-    <b class="bal" style="--k:#ff4d6d;left:88px;top:66px"></b><b class="bal" style="--k:#ffe14d;left:66px;top:98px"></b><b class="bal" style="--k:#4de1ff;left:108px;top:108px"></b><b class="bal" style="--k:#ff7ad1;left:48px;top:150px"></b><b class="bal" style="--k:#ffe14d;left:92px;top:142px"></b><b class="bal" style="--k:#ff4d6d;left:130px;top:160px"></b>
-  </div>
-  <p class="gedicht">Een kerst vol liefde, licht en geluk,<br>want onze vriendschap kan niet stuk!<br>Speciaal voor jou, het is echt waar,<br>het mooiste cadeautje van het jaar!</p>
+  <div class="boom" id="boom"><div class="stam"></div><div class="groen"></div><div class="ster goud"></div></div>
+  <p id="mop"></p>
+  <p class="gedicht">Een kerst vol liefde, licht en geluk,<br>want onze vriendschap kan niet stuk!</p>
   <button id="open" class="goud" disabled><span>Even inpakken…</span></button>
   <p class="geluid">(Zet je geluid aan!)</p>
 </div></div></main>
@@ -109,6 +109,36 @@
     })();
   }
 
+  const moppen = [
+    [108, 62, '✨', 'Aura', '+10.000 aura voor het openen van deze kaart.'],
+    [90, 90, '🗿', 'Mogging', 'Deze kerstboom mogt jouw kerstboom. Het is niet eens close.'],
+    [126, 90, '🐺', 'Alpha grind', '4:00 opstaan, ijsbad, grinden. De Kerstman werkt 1 dag per jaar. Beta.'],
+    [72, 121, '🚗', 'Rocket League', 'What a save! What a save! What a save! Chat uitgeschakeld voor 3 seconden.'],
+    [108, 121, '🍟', 'Shittyfoodporn', 'Kerstdiner: frikandel uit de gourmetpan, op een bedje van koude mayo. 10/10.'],
+    [144, 121, '🧈', 'Boy Butter', 'Kerststol met Boy Butter™. Smeert verrassend goed.'],
+    [70, 151, '💪', 'Bodybuilder', 'De Kerstman is zo droog getraind dat zijn pak niet meer past. Hij komt zonder.'],
+    [108, 151, '🪓', 'Sons of the Forest', 'Kelvin zou een kerstboom halen. Kelvin heeft het hele huis omgehakt.'],
+    [146, 151, '🎀', 'Femboys', 'De elfjes dragen dit jaar kniekousen. Productie: +300%.'],
+    [46, 180, '🌸', 'Futanari', 'Cadeautip voor oma: leg nooit uit wat futanari betekent.'],
+    [108, 180, '⚽', 'Ajax', 'Beste Kerstman, ik vraag niet veel. Gewoon een Ajax dat kan verdedigen.'],
+    [170, 180, '☕', 'Sabrina Carpenter', 'Geen koffie na het diner. Alleen espresso, en Sabrina op repeat.']
+  ];
+  const boom = document.getElementById('boom'), mop = document.getElementById('mop');
+  let nu = -1, klok;
+  const ballen = moppen.map(([x, y, e, naam], i) => {
+    const b = document.createElement('button');
+    b.className = 'bal'; b.textContent = e; b.setAttribute('aria-label', naam);
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    b.addEventListener('click', () => toon(i));
+    boom.append(b); return b;
+  });
+  function toon(i) {
+    if (nu >= 0) ballen[nu].classList.remove('aan');
+    nu = i; ballen[i].classList.add('aan'); mop.textContent = moppen[i][4];
+    clearTimeout(klok); klok = setTimeout(() => toon((i + 1) % moppen.length), 4500);
+  }
+  toon(0);
+
   const knop = document.getElementById('open');
   const id = [...'QcXgW9w4wQd'].reverse().join('');
   let speler;
@@ -121,7 +151,7 @@
     });
   };
   knop.addEventListener('click', () => {
-    document.body.classList.add('open');
+    document.body.classList.add('open'); clearTimeout(klok);
     if (speler && speler.playVideo) { speler.unMute(); speler.setVolume(100); speler.playVideo(); }
     else location.href = 'https://youtu.be/' + id;
   });
